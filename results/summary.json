@@ -1,0 +1,252 @@
+{
+  "environment": {
+    "capturedAtUtc": "2026-12-04T14:27:09.629698Z",
+    "javaVersion": "21.0.13.1",
+    "javaRuntimeVersion": "21.0.13.1",
+    "javaVendor": "Homebrew",
+    "javaVmName": "OpenJDK 64-Bit Server VM",
+    "javaVmVersion": "21.0.13.1",
+    "osName": "Mac OS X",
+    "osVersion": "15.0",
+    "osArch": "aarch64",
+    "availableProcessors": 10,
+    "maxHeapBytes": 4294967296,
+    "jvmInputArguments": [
+      "-Dclassworlds.conf=~/.m2/wrapper/dists/apache-maven-3.9.9/3477a4f1/bin/m2.conf",
+      "-Dmaven.home=~/.m2/wrapper/dists/apache-maven-3.9.9/3477a4f1",
+      "-Dlibrary.jansi.path=~/.m2/wrapper/dists/apache-maven-3.9.9/3477a4f1/lib/jansi-native",
+      "-Dmaven.multiModuleProjectDirectory=~/code/personal/the-forgotten-entropy"
+    ],
+    "secureRandomDefaultAlgorithm": "NativePRNG",
+    "secureRandomDefaultProvider": "SUN",
+    "secureRandomStrongAlgorithm": "NativePRNGBlocking",
+    "secureRandomStrongProvider": "SUN"
+  },
+  "experimentA": {
+    "experiment": "A",
+    "title": "Same key length, different security properties",
+    "outputBits": 256,
+    "utilRandomInternalStateBits": 48,
+    "utilRandomMaxDistinctStates": 281474976710656,
+    "secureRandomAlgorithm": "NativePRNG",
+    "secureRandomProvider": "SUN",
+    "secureRandomEntropyNote": "Effective entropy of SecureRandom depends on the operating system entropy source and JCA provider; no fixed bit count is assumed.",
+    "sampleUtilRandomKeyHex": "73d5e05bd89c06726f0e311692f94bacfccc525cf0b874d8e5f1c2dfdd85896e",
+    "sampleSecureRandomKeyHex": "726055cfd846e277c842f1111f606fae9bf92d99a5591e1c79ebf85c20206948",
+    "highBitSeedCollisionConfirmed": true,
+    "collidingSeedA": 20015998343868,
+    "collidingSeedB": -2401243010320262468,
+    "stateRecoveryWarmupRuns": 10,
+    "stateRecoveryMeasuredRuns": 30,
+    "stateRecoveryExactKeyPredictionMatches": 30,
+    "stateRecoveryMedianCandidatesEvaluated": 29665,
+    "stateRecoveryTimingMs": {
+      "runs": 30,
+      "minMs": 0.004166,
+      "medianMs": 0.07375,
+      "meanMs": 0.08022643333333333,
+      "p95Ms": 0.171334,
+      "maxMs": 0.210417,
+      "stdDevMs": 0.05156180085381528
+    }
+  },
+  "experimentB": {
+    "experiment": "B",
+    "title": "Controlled offline attack against weak entropy",
+    "scopeNote": "Strictly synthetic bounded laboratory domains; illustrative measurements only, not extrapolated to real wallets.",
+    "benchmarks": [
+      {
+        "domainBits": 16,
+        "domainSize": 65536,
+        "warmupRuns": 3,
+        "measuredRuns": 15,
+        "successfulRecoveries": 15,
+        "medianCandidatesEvaluated": 32769.0,
+        "meanCandidatesEvaluated": 32768.6,
+        "medianCandidatesPerSecond": 9554136.706489444,
+        "timingMs": {
+          "runs": 15,
+          "minMs": 0.72925,
+          "medianMs": 3.424333,
+          "meanMs": 3.3688386666666665,
+          "p95Ms": 5.236375,
+          "maxMs": 5.236375,
+          "stdDevMs": 1.5379317526119136
+        }
+      },
+      {
+        "domainBits": 18,
+        "domainSize": 262144,
+        "warmupRuns": 3,
+        "measuredRuns": 15,
+        "successfulRecoveries": 15,
+        "medianCandidatesEvaluated": 131073.0,
+        "meanCandidatesEvaluated": 131072.6,
+        "medianCandidatesPerSecond": 1.205102850919836E7,
+        "timingMs": {
+          "runs": 15,
+          "minMs": 2.175333,
+          "medianMs": 11.110792,
+          "meanMs": 11.016152933333332,
+          "p95Ms": 18.668625,
+          "maxMs": 18.668625,
+          "stdDevMs": 5.449929223853769
+        }
+      },
+      {
+        "domainBits": 20,
+        "domainSize": 1048576,
+        "warmupRuns": 3,
+        "measuredRuns": 15,
+        "successfulRecoveries": 15,
+        "medianCandidatesEvaluated": 524289.0,
+        "meanCandidatesEvaluated": 524288.6,
+        "medianCandidatesPerSecond": 1.2347701457850814E7,
+        "timingMs": {
+          "runs": 15,
+          "minMs": 7.47375,
+          "medianMs": 48.152167,
+          "meanMs": 43.7884084,
+          "p95Ms": 84.496333,
+          "maxMs": 84.496333,
+          "stdDevMs": 22.74463530470099
+        }
+      }
+    ]
+  },
+  "experimentC": {
+    "experiment": "C",
+    "title": "Hashing does not repair weak randomness",
+    "inputDomainBits": 16,
+    "inputDomainSize": 65536,
+    "outputBits": 256,
+    "distinctSha256Outputs": 65536,
+    "distinctSha256dOutputs": 65536,
+    "outputSpaceFractionExpression": "2^16 / 2^256 = 2^-240",
+    "meanSingleBitAvalancheBits": 127.9227294921875,
+    "meanSingleBitAvalancheRatio": 0.4996981620788574,
+    "recoveryRuns": 15,
+    "sha256RecoveriesSucceeded": 15,
+    "sha256dRecoveriesSucceeded": 15,
+    "sha256RecoveryTimingMs": {
+      "runs": 15,
+      "minMs": 0.728959,
+      "medianMs": 1.516458,
+      "meanMs": 1.5021750666666664,
+      "p95Ms": 2.201417,
+      "maxMs": 2.201417,
+      "stdDevMs": 0.46965482813680254
+    },
+    "sha256dRecoveryTimingMs": {
+      "runs": 15,
+      "minMs": 0.593833,
+      "medianMs": 2.826459,
+      "meanMs": 3.569625133333333,
+      "p95Ms": 13.909292,
+      "maxMs": 13.909292,
+      "stdDevMs": 3.28099761294503
+    },
+    "independentEntropyMixingPreventsDomainMatch": true
+  },
+  "experimentD": {
+    "experiment": "D",
+    "title": "The silent RNG fallback",
+    "vulnerableMisconfiguredPath": {
+      "config": {
+        "entropy.secure.enabled": "0"
+      },
+      "secureImplementationAvailableOnClasspath": true,
+      "resolvedImplementation": "dev.levent.entropy.expd.WeakLabPrngEntropySource",
+      "resolvedKind": "SYNTHETIC_LAB_PRNG",
+      "approvedForKeyGeneration": false,
+      "functionalCheck_keyLengthIs256Bits": true,
+      "functionalCheck_consecutiveKeysDistinct": true,
+      "functionalCheck_distinctByteCountExceeds4": true,
+      "functionalCheck_key1DistinctBytes": 28,
+      "functionalCheck_aes256GcmRoundTripPassed": true,
+      "securityCheck_deterministicKeyReproducedAcrossInstances": true
+    },
+    "failClosedHardenedPath": {
+      "rejectedDisabledFlagZero": true,
+      "disabledFlagErrorMessage": "Fail-closed rejection: entropy.secure.enabled must be explicitly enabled ('true' or '1'), got '0'",
+      "rejectedUnavailableProvider": true,
+      "unavailableProviderErrorMessage": "Fail-closed rejection: required SecureRandom algorithm='NON_EXISTENT_HW_DRBG', provider='NON_EXISTENT_HSM_PROVIDER' is unavailable",
+      "vulnerableFactoryFallbackOnUnavailableProvider": "dev.levent.entropy.expd.WeakLabPrngEntropySource",
+      "approvedPathImplementation": "dev.levent.entropy.expd.SecureRandomEntropySource",
+      "approvedPathProvider": "SUN",
+      "approvedPathAlgorithm": "NativePRNG",
+      "approvedPathKeyLengthBits": 256
+    }
+  },
+  "experimentE": {
+    "experiment": "E",
+    "title": "Random-looking does not mean unpredictable",
+    "sampleBytesPerGenerator": 1000000,
+    "disclaimer": "Illustrative descriptive statistics only; not a randomness certification suite.",
+    "generators": [
+      {
+        "generatorId": "secure_random",
+        "description": "java.security.SecureRandom (NativePRNG / SUN)",
+        "cryptographicallyUnpredictable": true,
+        "sampleBytes": 1000000,
+        "totalBits": 8000000,
+        "onesCount": 4001500,
+        "onesRatio": 0.5001875,
+        "bitBalanceDeviationFromHalf": 1.875000000000071E-4,
+        "empiricalShannonEntropyBitsPerByte": 7.999816895582625,
+        "chiSquaredDf255": 253.87110400000014,
+        "approxChiSquaredPValue": 0.5081944420184503,
+        "expectedByteFrequency": 3906.25,
+        "minByteFrequency": 3743,
+        "maxByteFrequency": 4118,
+        "byteFrequencyStdDev": 62.23958246164574,
+        "lag1SerialCorrelation": -0.0011124946141840843,
+        "blocksChecked32Bytes": 10000,
+        "blocksPassingDistinctBytesGt4": 10000,
+        "minDistinctBytesIn32ByteBlock": 24.0
+      },
+      {
+        "generatorId": "util_random_fixed_seed",
+        "description": "java.util.Random(0x0A8CE26FL) — deterministic 48-bit LCG with public constant seed",
+        "cryptographicallyUnpredictable": false,
+        "sampleBytes": 1000000,
+        "totalBits": 8000000,
+        "onesCount": 3999630,
+        "onesRatio": 0.49995375,
+        "bitBalanceDeviationFromHalf": 4.625000000002544E-5,
+        "empiricalShannonEntropyBitsPerByte": 7.999812500578771,
+        "chiSquaredDf255": 259.819008,
+        "approxChiSquaredPValue": 0.4045530298780074,
+        "expectedByteFrequency": 3906.25,
+        "minByteFrequency": 3777,
+        "maxByteFrequency": 4055,
+        "byteFrequencyStdDev": 62.964461702614436,
+        "lag1SerialCorrelation": 2.747217223264025E-4,
+        "blocksChecked32Bytes": 10000,
+        "blocksPassingDistinctBytesGt4": 10000,
+        "minDistinctBytesIn32ByteBlock": 24.0
+      },
+      {
+        "generatorId": "sha256_fixed_seed_counter",
+        "description": "SHA-256(0x0A8CE26FL || counter) — deterministic hashed stream with public constant seed",
+        "cryptographicallyUnpredictable": false,
+        "sampleBytes": 1000000,
+        "totalBits": 8000000,
+        "onesCount": 3999432,
+        "onesRatio": 0.499929,
+        "bitBalanceDeviationFromHalf": 7.099999999998774E-5,
+        "empiricalShannonEntropyBitsPerByte": 7.999849688542592,
+        "chiSquaredDf255": 208.28672000000012,
+        "approxChiSquaredPValue": 0.9853697170268522,
+        "expectedByteFrequency": 3906.25,
+        "minByteFrequency": 3753,
+        "maxByteFrequency": 4036,
+        "byteFrequencyStdDev": 56.375554320999804,
+        "lag1SerialCorrelation": 9.254544489949407E-4,
+        "blocksChecked32Bytes": 10000,
+        "blocksPassingDistinctBytesGt4": 10000,
+        "minDistinctBytesIn32ByteBlock": 24.0
+      }
+    ]
+  }
+}

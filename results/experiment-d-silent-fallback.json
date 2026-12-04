@@ -1,0 +1,30 @@
+{
+  "experiment": "D",
+  "title": "The silent RNG fallback",
+  "vulnerableMisconfiguredPath": {
+    "config": {
+      "entropy.secure.enabled": "0"
+    },
+    "secureImplementationAvailableOnClasspath": true,
+    "resolvedImplementation": "dev.levent.entropy.expd.WeakLabPrngEntropySource",
+    "resolvedKind": "SYNTHETIC_LAB_PRNG",
+    "approvedForKeyGeneration": false,
+    "functionalCheck_keyLengthIs256Bits": true,
+    "functionalCheck_consecutiveKeysDistinct": true,
+    "functionalCheck_distinctByteCountExceeds4": true,
+    "functionalCheck_key1DistinctBytes": 28,
+    "functionalCheck_aes256GcmRoundTripPassed": true,
+    "securityCheck_deterministicKeyReproducedAcrossInstances": true
+  },
+  "failClosedHardenedPath": {
+    "rejectedDisabledFlagZero": true,
+    "disabledFlagErrorMessage": "Fail-closed rejection: entropy.secure.enabled must be explicitly enabled ('true' or '1'), got '0'",
+    "rejectedUnavailableProvider": true,
+    "unavailableProviderErrorMessage": "Fail-closed rejection: required SecureRandom algorithm='NON_EXISTENT_HW_DRBG', provider='NON_EXISTENT_HSM_PROVIDER' is unavailable",
+    "vulnerableFactoryFallbackOnUnavailableProvider": "dev.levent.entropy.expd.WeakLabPrngEntropySource",
+    "approvedPathImplementation": "dev.levent.entropy.expd.SecureRandomEntropySource",
+    "approvedPathProvider": "SUN",
+    "approvedPathAlgorithm": "NativePRNG",
+    "approvedPathKeyLengthBits": 256
+  }
+}

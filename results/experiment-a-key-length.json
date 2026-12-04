@@ -1,0 +1,28 @@
+{
+  "experiment": "A",
+  "title": "Same key length, different security properties",
+  "outputBits": 256,
+  "utilRandomInternalStateBits": 48,
+  "utilRandomMaxDistinctStates": 281474976710656,
+  "secureRandomAlgorithm": "NativePRNG",
+  "secureRandomProvider": "SUN",
+  "secureRandomEntropyNote": "Effective entropy of SecureRandom depends on the operating system entropy source and JCA provider; no fixed bit count is assumed.",
+  "sampleUtilRandomKeyHex": "73d5e05bd89c06726f0e311692f94bacfccc525cf0b874d8e5f1c2dfdd85896e",
+  "sampleSecureRandomKeyHex": "726055cfd846e277c842f1111f606fae9bf92d99a5591e1c79ebf85c20206948",
+  "highBitSeedCollisionConfirmed": true,
+  "collidingSeedA": 20015998343868,
+  "collidingSeedB": -2401243010320262468,
+  "stateRecoveryWarmupRuns": 10,
+  "stateRecoveryMeasuredRuns": 30,
+  "stateRecoveryExactKeyPredictionMatches": 30,
+  "stateRecoveryMedianCandidatesEvaluated": 29665,
+  "stateRecoveryTimingMs": {
+    "runs": 30,
+    "minMs": 0.004166,
+    "medianMs": 0.07375,
+    "meanMs": 0.08022643333333333,
+    "p95Ms": 0.171334,
+    "maxMs": 0.210417,
+    "stdDevMs": 0.05156180085381528
+  }
+}

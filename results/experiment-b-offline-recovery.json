@@ -1,0 +1,64 @@
+{
+  "experiment": "B",
+  "title": "Controlled offline attack against weak entropy",
+  "scopeNote": "Strictly synthetic bounded laboratory domains; illustrative measurements only, not extrapolated to real wallets.",
+  "benchmarks": [
+    {
+      "domainBits": 16,
+      "domainSize": 65536,
+      "warmupRuns": 3,
+      "measuredRuns": 15,
+      "successfulRecoveries": 15,
+      "medianCandidatesEvaluated": 32769.0,
+      "meanCandidatesEvaluated": 32768.6,
+      "medianCandidatesPerSecond": 9554136.706489444,
+      "timingMs": {
+        "runs": 15,
+        "minMs": 0.72925,
+        "medianMs": 3.424333,
+        "meanMs": 3.3688386666666665,
+        "p95Ms": 5.236375,
+        "maxMs": 5.236375,
+        "stdDevMs": 1.5379317526119136
+      }
+    },
+    {
+      "domainBits": 18,
+      "domainSize": 262144,
+      "warmupRuns": 3,
+      "measuredRuns": 15,
+      "successfulRecoveries": 15,
+      "medianCandidatesEvaluated": 131073.0,
+      "meanCandidatesEvaluated": 131072.6,
+      "medianCandidatesPerSecond": 1.205102850919836E7,
+      "timingMs": {
+        "runs": 15,
+        "minMs": 2.175333,
+        "medianMs": 11.110792,
+        "meanMs": 11.016152933333332,
+        "p95Ms": 18.668625,
+        "maxMs": 18.668625,
+        "stdDevMs": 5.449929223853769
+      }
+    },
+    {
+      "domainBits": 20,
+      "domainSize": 1048576,
+      "warmupRuns": 3,
+      "measuredRuns": 15,
+      "successfulRecoveries": 15,
+      "medianCandidatesEvaluated": 524289.0,
+      "meanCandidatesEvaluated": 524288.6,
+      "medianCandidatesPerSecond": 1.2347701457850814E7,
+      "timingMs": {
+        "runs": 15,
+        "minMs": 7.47375,
+        "medianMs": 48.152167,
+        "meanMs": 43.7884084,
+        "p95Ms": 84.496333,
+        "maxMs": 84.496333,
+        "stdDevMs": 22.74463530470099
+      }
+    }
+  ]
+}
